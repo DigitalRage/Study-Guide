@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f4" />
+    <title>SM3 Study Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="SM3 Study Studio home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span>study<span class="brand-light">studio</span></span>
+        </a>
+        <div class="course-pill"><span class="status-dot"></span> SM3 · ALGEBRA 2</div>
+
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-link active" id="homeNav" type="button"><span class="nav-icon">⌂</span> Overview</button>
+          <button class="nav-link" id="subjectsNav" type="button"><span class="nav-icon">▦</span> Subjects <span class="nav-count">14</span></button>
+          <button class="nav-link" id="reviewNav" type="button"><span class="nav-icon">↻</span> Review mistakes <span class="nav-count" id="missedCount">0</span></button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-label">YOUR PROGRESS</div>
+        <div class="progress-card">
+          <div class="progress-card-top"><span>Questions answered</span><strong id="totalAnswered">0</strong></div>
+          <div class="mini-track"><span id="totalProgress"></span></div>
+          <div class="progress-caption">Every question is a step forward.</div>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="offline-note"><span class="offline-icon">◉</span><span><strong>Ready when you are</strong><small>Progress saves on this device</small></span></div>
+          <div class="profile"><div class="avatar">S</div><div><strong>My study space</strong><small>Algebra 2 · SM3</small></div><span class="profile-more">···</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">My courses <span>/</span> <strong>SM3 Algebra 2</strong></div>
+          <div class="topbar-right">
+            <div class="streak-chip"><span>✦</span> <strong id="streakValue">0</strong> day streak</div>
+            <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+          </div>
+        </header>
+
+        <section class="view active" id="homeView">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR ALGEBRA 2 WORKSPACE</div>
+              <h1>A little practice.<br /><span>A lot more confident.</span></h1>
+              <p class="welcome-copy">Build momentum with a focused practice set, or let us mix it up for you.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="math-card math-card-back">x² + y²</div>
+              <div class="math-card math-card-front"><span class="tiny-label">TODAY'S REMINDER</span><strong>Show your<br />working.</strong><i>✳</i></div>
+              <span class="spark spark-a">✳</span><span class="spark spark-b">·</span>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><h2>Choose your study mode</h2><p>Pick a starting point. You can change it anytime.</p></div>
+            <span class="mode-hint"><span class="keyboard-key">?</span> Not sure? Start with a cram set</span>
+          </div>
+          <div class="mode-grid">
+            <button class="mode-card cram-card" data-mode="cram" type="button">
+              <span class="mode-icon cram-icon">✳</span>
+              <span class="mode-tag">MIX IT UP</span>
+              <strong>Finals cram mode</strong>
+              <span class="mode-description">A little bit of everything, pulled across the course.</span>
+              <span class="mode-footer">Start a mixed set <span>↗</span></span>
+            </button>
+            <button class="mode-card single-card" data-mode="single" type="button">
+              <span class="mode-icon single-icon">◎</span>
+              <span class="mode-tag">GO DEEPER</span>
+              <strong>Single subject</strong>
+              <span class="mode-description">Focus on one chapter or zoom in on a lesson.</span>
+              <span class="mode-footer">Choose a subject <span>↗</span></span>
+            </button>
+            <button class="mode-card custom-card" data-mode="custom" type="button">
+              <span class="mode-icon custom-icon">⌘</span>
+              <span class="mode-tag">MAKE IT YOURS</span>
+              <strong>Custom practice</strong>
+              <span class="mode-description">Bring selected subjects together in one session.</span>
+              <span class="mode-footer">Build a practice set <span>↗</span></span>
+            </button>
+            <button class="mode-card marathon-card" data-mode="marathon" type="button">
+              <span class="mode-icon marathon-icon">↗</span>
+              <span class="mode-tag">NO FINISH LINE</span>
+              <strong>Marathon mode</strong>
+              <span class="mode-description">Endless new questions across the course. Stop whenever you're ready.</span>
+              <span class="mode-footer">Start an endless run <span>↗</span></span>
+            </button>
+          </div>
+
+          <div class="lower-grid">
+            <section class="subject-panel" id="subjectPanel">
+              <div class="section-heading compact-heading">
+                <div><h2>Explore subjects</h2><p>14 chapters · choose one to get started</p></div>
+                <button class="text-button" id="viewAllSubjects" type="button">View all <span>↗</span></button>
+              </div>
+              <div class="subject-list" id="subjectList"></div>
+            </section>
+            <aside class="focus-panel">
+              <div class="focus-top"><span class="focus-icon">✦</span><span class="focus-label">YOUR NEXT STEP</span></div>
+              <h3>Small steps<br />add up.</h3>
+              <p>Try a short set, check the worked steps, and come back to anything that felt tricky.</p>
+              <button class="focus-button" data-mode="cram" type="button">Start a 5-question set <span>→</span></button>
+              <div class="focus-footer"><span>✧</span> No timer. No pressure. Just progress.</div>
+            </aside>
+          </div>
+          <p class="source-note">Original practice questions inspired by the topics in your provided Algebra 2 textbook. Your example PDFs are scans, so question wording is newly written.</p>
+        </section>
+
+        <section class="view" id="setupView">
+          <button class="back-link" id="backHome" type="button">← Back to overview</button>
+          <div class="setup-heading"><div class="eyebrow"><span class="eyebrow-line"></span> BUILD YOUR SESSION</div><h1 id="setupTitle">Single subject</h1><p id="setupDescription">Choose a chapter or a specific lesson to focus your practice.</p></div>
+          <div class="setup-layout">
+            <section class="setup-panel">
+              <div class="setup-section-head"><div class="step-number">01</div><div><h2 id="selectionHeading">Choose a subject</h2><p id="selectionCopy">Pick one chapter to focus your practice.</p></div></div>
+              <div class="unit-picker" id="unitPicker"></div>
+              <div class="lesson-picker-wrap" id="lessonWrap">
+                <label for="lessonSelect">NARROW IT DOWN <span>(optional)</span></label>
+                <select id="lessonSelect"><option value="all">All lessons in this chapter</option></select>
+              </div>
+            </section>
+            <aside class="setup-side">
+              <div class="setup-section-head"><div class="step-number">02</div><div><h2 id="paceHeading">Set your pace</h2><p id="paceDescription">Keep it short or settle in.</p></div></div>
+              <span class="field-label">QUESTIONS IN THIS SET</span>
+              <div class="count-options" id="countOptions">
+                <button type="button" data-count="5" class="selected">5</button>
+                <button type="button" data-count="10">10</button>
+                <button type="button" data-count="15">15</button>
+              </div>
+              <p class="count-caption">You can take a break whenever you need.</p>
+              <button class="primary-button full-button" id="startSession" type="button">Start practicing <span>→</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view practice-view" id="practiceView">
+          <div class="practice-top">
+            <button class="back-link" id="exitPractice" type="button">← Exit session</button>
+            <div class="practice-meta"><span class="live-dot"></span><span id="sessionLabel">Finals cram mode</span><span class="meta-divider">·</span><span id="sessionQuestionCount">Question 1 of 5</span></div>
+          </div>
+          <div class="session-progress" id="sessionProgressTrack"><span id="sessionProgress"></span></div>
+          <div class="practice-layout">
+            <section class="question-column">
+              <div class="question-card">
+                <div class="question-kicker"><span id="questionUnit">CHAPTER 1</span><span class="question-type" id="questionLesson">Linear relationships</span></div>
+                <div class="question-number">QUESTION <span id="currentNumber">01</span></div>
+                <h1 id="questionPrompt">Loading your first question…</h1>
+                <div class="answer-label">CHOOSE THE BEST ANSWER</div>
+                <div class="answer-options" id="answerOptions"></div>
+                <div class="answer-feedback" id="answerFeedback" aria-live="polite"></div>
+                <div class="question-actions">
+                  <button class="help-button" id="helpButton" type="button"><span>?</span> I don't know how to do this</button>
+                  <button class="primary-button" id="checkAnswer" type="button" disabled>Check answer <span>↗</span></button>
+                  <button class="primary-button hidden" id="nextQuestion" type="button">Next question <span>→</span></button>
+                </div>
+              </div>
+              <div class="guide-card hidden" id="guideCard">
+                <div class="guide-heading"><span class="guide-spark">✳</span><div><strong>A way in</strong><small>Try these steps when you're not sure where to start.</small></div><button id="closeGuide" type="button" aria-label="Close guide">×</button></div>
+                <div class="guide-tabs" role="tablist">
+                  <button type="button" class="guide-tab active" data-guide="plan">Make a plan</button>
+                  <button type="button" class="guide-tab" data-guide="visual">Picture it</button>
+                  <button type="button" class="guide-tab" data-guide="check">Check your work</button>
+                </div>
+                <div class="guide-content" id="guideContent"></div>
+              </div>
+            </section>
+            <aside class="scratch-panel">
+              <div class="scratch-header"><div><span class="scratch-icon">✎</span><div><h2>Scratch space</h2><p>Work it out your way.</p></div></div><button class="clear-button" id="clearScratch" type="button">Clear</button></div>
+              <div class="scratch-tabs"><button type="button" class="scratch-tab active" data-scratch="write">Type notes</button><button type="button" class="scratch-tab" data-scratch="draw">Draw</button></div>
+              <div class="scratch-write" id="scratchWrite"><textarea id="scratchText" placeholder="Jot down a step, a question, or anything you want to remember…"></textarea></div>
+              <div class="scratch-draw hidden" id="scratchDraw"><canvas id="scratchCanvas" aria-label="Drawing scratchpad"></canvas><div class="draw-tools"><button class="draw-color selected" data-color="#222b27" aria-label="Dark ink" type="button"></button><button class="draw-color" data-color="#6b7bda" aria-label="Blue ink" type="button"></button><button class="draw-color" data-color="#d67658" aria-label="Terracotta ink" type="button"></button><span class="draw-hint">Drag to sketch</span></div></div>
+              <div class="scratch-footer"><span class="save-dot"></span> Notes save automatically on this device</div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view complete-view" id="completeView">
+          <div class="complete-card"><div class="complete-art">✦</div><div class="eyebrow"><span class="eyebrow-line"></span> <span id="completeEyebrow">SESSION COMPLETE</span></div><h1 id="completeTitle">Look at you,<br /><span>showing up.</span></h1><p id="completeMessage">You finished your practice set. Take a moment to notice what you know now.</p><div class="result-stats"><div><strong id="resultCorrect">0/5</strong><span>correct answers</span></div><div><strong id="resultPercent">0%</strong><span>accuracy</span></div></div><button class="primary-button" id="tryAgain" type="button">Practice another set <span>→</span></button><button class="text-button finish-home" id="finishHome" type="button">Back to overview</button></div>
+        </section>
+
+        <section class="view review-view" id="reviewView">
+          <button class="back-link" id="reviewBack" type="button">← Back to overview</button>
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL REVIEW</div>
+          <h1>Tricky ones,<br /><span>one more time.</span></h1>
+          <p class="review-intro">Questions you missed are saved here, so you can practice them again.</p>
+          <div class="review-list" id="reviewList"></div>
+          <div class="empty-review hidden" id="emptyReview"><span>✧</span><h2>Nothing to review yet.</h2><p>That's a nice place to be. If a question catches you out, it'll show up here.</p><button class="primary-button" data-mode="cram" type="button">Start practicing <span>→</span></button></div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
